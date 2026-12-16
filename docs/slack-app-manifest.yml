@@ -1,0 +1,22 @@
+# Create the app at https://api.slack.com/apps -> Create New App -> From an app manifest.
+# Read-only: no chat:write, no im:*, no search:read. Invite the bot only to the channels it should read.
+display_information:
+  name: Exec Assistant (read-only)
+  description: Reads selected channels for the exec's morning brief. Cannot post.
+features:
+  bot_user:
+    display_name: exec-assistant
+    always_online: false
+oauth_config:
+  scopes:
+    bot:
+      - channels:read
+      - channels:history
+      - groups:read
+      - groups:history
+      - users:read
+      - users:read.email
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

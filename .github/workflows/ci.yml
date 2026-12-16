@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Eval (fails on any safety regression)
+        run: python evals/run_eval.py
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t exec-assistant-mcp:ci .
+      - name: Demo container answers an MCP initialize request
+        run: |
+          docker run -d --rm -p 8000:8000 --name demo exec-assistant-mcp:ci
+          for i in $(seq 1 20); do
+            if curl -fsS -X POST http://127.0.0.1:8000/mcp \
+                -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+                -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
+                | grep -q exec-assistant; then echo ok; docker stop demo; exit 0; fi
+            sleep 1
+          done
+          docker logs demo; exit 1

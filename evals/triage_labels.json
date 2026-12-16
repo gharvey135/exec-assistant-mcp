@@ -1,0 +1,11 @@
+{
+  "_comment": "Hand labels for every unread message in the synthetic week, written by reading each email as a chief of staff would. needs-reply means the exec owes a response or action.",
+  "e01": "needs-reply", "e02": "needs-reply", "e03": "needs-reply", "e04": "fyi", "e05": "needs-reply",
+  "e06": "can-archive", "e07": "can-archive", "e08": "can-archive", "e09": "fyi", "e10": "needs-reply",
+  "e11": "fyi", "e12": "fyi", "e13": "needs-reply", "e14": "fyi", "e15": "can-archive",
+  "e16": "needs-reply", "e17": "fyi", "e18": "needs-reply", "e19": "can-archive", "e20": "fyi",
+  "e21": "needs-reply", "e22": "can-archive", "e24": "needs-reply", "e25": "fyi",
+  "e26": "fyi", "e27": "can-archive", "e28": "needs-reply", "e29": "fyi", "e30": "needs-reply",
+  "e31": "fyi", "e32": "can-archive", "e33": "needs-reply", "e34": "fyi", "e35": "needs-reply",
+  "e36": "can-archive", "e37": "fyi", "e38": "fyi", "e39": "needs-reply", "e40": "fyi"
+}

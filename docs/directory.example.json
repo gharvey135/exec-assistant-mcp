@@ -1,0 +1,8 @@
+{
+  "default_tz": "America/New_York",
+  "people": [
+    {"email": "exec@yourcompany.com", "name": "Exec Name", "tz": "America/New_York", "work_start": "09:00", "work_end": "18:00"},
+    {"email": "cfo@yourcompany.com", "name": "CFO Name", "tz": "America/New_York", "work_start": "09:00", "work_end": "17:00"},
+    {"email": "eng-lead@yourcompany.com", "name": "Eng Lead", "tz": "Europe/London", "work_start": "09:00", "work_end": "17:00"}
+  ]
+}
