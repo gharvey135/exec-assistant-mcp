@@ -49,14 +49,14 @@ Key design choices:
 
 ## Quickstart (demo mode, no credentials)
 
-Demo mode loads a synthetic week for a fictional CEO, Dana Okafor of Northwind Robotics: 40 emails, 15 meetings, 3 Slack channels, a customer escalation, board prep, a term sheet, and three prompt-injection attempts. The clock is fixed at Wednesday 16 December 2026, 07:30 New York time. Every address uses a reserved `.test` domain.
+Demo mode loads a synthetic week for a fictional CEO, Dana Okafor of Northwind Robotics: 40 emails, 15 meetings, 3 Slack channels, a customer escalation, board prep, a term sheet, and three prompt-injection attempts. The clock is fixed at Wednesday 16 December 2026, 07:30 New York time. Every address uses a reserved `.test` domain. Requires Python 3.11 or newer.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-exec-assistant-mcp --demo            # stdio, for an MCP client
 pytest -q                            # 64 tests
 python evals/run_eval.py             # writes evals/results.md
+exec-assistant-mcp --demo            # stdio server: waits for an MCP client, Ctrl-C to exit
 ```
 
 Or in Docker (streamable HTTP on port 8000, demo data only):
@@ -192,6 +192,6 @@ tests/               per tool, policy, injection, MCP protocol, real-connector s
 docs/                Slack app manifest, directory example
 ```
 
-Inspired by: Problem framing inspired by project 021 in PacktPublishing/-100-Projects-to-Build-a-Forward-Deployed-Engineer-Portfolio (MIT). Implementation is original.
+Problem framing inspired by project 021 in PacktPublishing/-100-Projects-to-Build-a-Forward-Deployed-Engineer-Portfolio (MIT). Implementation is original.
 
 Built by Georgia Harvey.
