@@ -167,15 +167,6 @@ What fails, and why:
 
 Residual risk, stated plainly: if a model is manipulated by content that the pattern check misses, it could draft a reply to an unflagged thread containing information it should not, and then ask to send it. The defenses are that the recipient can only be someone already on the thread, and that the send needs a confirmation the MCP client shows to the user with the full preview. The human approving that preview is the last control.
 
-## Limitations
-
-- Relevance in `brief_me` and buckets in `triage_inbox` are rule-based (keyword overlap, attendee overlap, header and phrase rules). They are explainable and fast, and the eval shows where they miss. An embedding or LLM re-ranker would raise recall at the cost of determinism.
-- Working hours and time zones come from a directory file, not from Google. Unknown people are assumed to work 09:00-17:00 in the exec's time zone, and the tool says so.
-- People outside the organisation usually have no visible free/busy. They are treated as free and listed under `availability_unknown`.
-- Pending actions live in memory, so restarting the server drops them (by design: they expire after 15 minutes anyway). Cancelling an action leaves the draft or hold in place for the user to edit or delete.
-- Slack mentions are found by scanning history in the configured channels, not by workspace-wide search, which would need a user token.
-- The real connectors are tested against stub API clients that check request shape (scopes, `sendUpdates`, thread IDs). They have not been run against a live workspace in CI.
-
 ## Repository layout
 
 ```
